@@ -1,0 +1,49 @@
+# Copy to tacobot.toml and fill in.
+
+# Channel ID of the tontine channel (right-click channel > Copy link; it's the C... part).
+# HeyTaco must be in it: /invite @heytaco
+channel = "C0123456789"
+
+emoji = "taco"
+daily_limit = 5                       # HeyTaco default; override per member if an admin changed yours
+timezone = "America/Los_Angeles"      # default; tacos reset at midnight in each giver's own tz
+
+# Rotating reasons. Must not contain :taco: or @mentions.
+thanks = [
+  "tontine dividend, paid in full",
+  "thanks for keeping the pact",
+  "your daily yield has arrived",
+  "solidarity through salsa",
+  "still standing, still giving",
+]
+
+# Profile > ... > Copy member ID gives the U... value.
+[[members]]
+name = "Jake"
+slack_id = "U0000000001"
+
+[[members]]
+name = "Jonathan"
+slack_id = "U0000000002"
+
+[[members]]
+name = "Priya"
+slack_id = "U0000000003"
+timezone = "America/New_York"
+
+[[members]]
+name = "Sam"
+slack_id = "U0000000004"
+active = false   # left the tontine; the rotation closes ranks around them
+
+[[members]]
+name = "Alex"
+slack_id = "U0000000005"
+
+[[members]]
+name = "Kim"
+slack_id = "U0000000006"
+
+[[members]]
+name = "Lee"
+slack_id = "U0000000007"

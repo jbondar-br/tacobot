@@ -1,0 +1,20 @@
+# Optional: copy to .github/workflows/tacobot.yml (and commit a filled-in tacobot.toml).
+# Runs hourly. Each member gives only once it's past 17:00 in *their* timezone,
+# and only what they haven't already given by hand, so the repeat runs are no-ops.
+# Secret TACOBOT_TOKENS = {"U0000000001": "xoxp-...", "U0000000002": "xoxp-..."}
+name: tacobot
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+jobs:
+  give:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tacobot.py give --all --not-before 17:00
+        env:
+          TACOBOT_TOKENS: ${{ secrets.TACOBOT_TOKENS }}

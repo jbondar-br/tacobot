@@ -1,0 +1,14 @@
+# api.slack.com/apps > Create New App > From a manifest > paste this.
+# User scopes only: tacos have to come from each person's own account, so there is no bot user.
+display_information:
+  name: tacobot
+  description: Spends the tontine's daily tacos on each other
+oauth_config:
+  scopes:
+    user:
+      - chat:write    # post the taco messages as you
+      - search:read   # count tacos you already gave today, so it only spends leftovers
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
